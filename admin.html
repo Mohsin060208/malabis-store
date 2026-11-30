@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin</title>
+  <link rel="stylesheet" href="css/admin.css?v=21">
+</head>
+<body>
+<div class="w" id="login">
+  <h1>Admin</h1>
+  <input id="em" type="email" placeholder="Email" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="in" type="button">Sign in</button>
+  <div class="msg" id="lm"></div>
+</div>
+
+<div class="w" id="app" hidden>
+  <div class="top"><h1>Admin</h1>
+    <div class="bar"><select id="brand" aria-label="Brand"></select><button class="g" id="out" type="button">Sign out</button></div>
+  </div>
+  <div class="tabs"><button id="tb" type="button">Brand</button><button id="tc" class="on" type="button">Categories &amp; Products</button></div>
+  <div class="msg" id="m" role="status"></div>
+
+  <section id="bs" hidden>
+    <form class="f" id="bf">
+      <input type="hidden" id="bid">
+      <div><label for="bn">Brand name *</label><input id="bn" required></div>
+      <div><label for="bsl">Slug * (letters, numbers, dashes; goes in that site's config.js)</label><input id="bsl" required pattern="[a-z0-9\-]+"></div>
+      <div><label for="bu">Urdu title (optional)</label><input id="bu" dir="rtl"></div>
+      <div><label for="bsg">Slogan (optional)</label><input id="bsg"></div>
+      <div><label for="bw">WhatsApp number (e.g. 923356317319)</label><input id="bw" inputmode="tel"></div>
+      <div><label for="bph">Phone (shown on site)</label><input id="bph" inputmode="tel"></div>
+      <div class="full"><label for="bad">Address (one line per row)</label><textarea id="bad" rows="3"></textarea></div>
+      <div><label for="bat">About title</label><input id="bat"></div>
+      <div class="full"><label for="bft">Footer text (one line per row)</label><textarea id="bft" rows="3"></textarea></div>
+      <div class="full"><label for="bab">About text</label><textarea id="bab" rows="3"></textarea></div>
+      <div class="full"><label for="brs">Restock note for “on request” items (e.g. Usually ready in 5–7 days)</label><input id="brs"></div>
+      <div class="full"><label for="bpk">Highlights under the banner (one per line)</label><textarea id="bpk" rows="4"></textarea></div>
+      <div><label>Logo (round emblem, square image)</label><div class="img-row"><img id="pv-logo" alt="" hidden><input id="f-logo" type="file" accept="image/*"></div></div>
+      <div><label>Banner (wide)</label><div class="img-row"><img id="pv-banner" alt="" hidden><input id="f-banner" type="file" accept="image/*"></div></div>
+      <div><label>Mobile banner (optional)</label><div class="img-row"><img id="pv-mobile" alt="" hidden><input id="f-mobile" type="file" accept="image/*"></div></div>
+      <div class="full"><button type="submit">Save brand</button> <button type="button" class="g" id="bnew">+ New brand</button> <button type="button" class="d" id="bdel">Delete brand</button></div>
+    </form>
+  </section>
+
+  <section id="cs">
+    <div class="sec-head"><h2>Categories &amp; products</h2><button type="button" id="cadd">+ Add category</button></div>
+    <form class="f" id="cf" hidden><input type="hidden" id="cid"><input type="hidden" id="cimg">
+      <h3 class="full" id="cf-title">Add category</h3>
+      <div><label for="cn">Name (English) *</label><input id="cn" required></div>
+      <div><label for="cu">Name (Urdu)</label><input id="cu" dir="rtl"></div>
+      <div><label for="ct">Tagline</label><input id="ct"></div>
+      <div><label for="co">Sort order</label><input id="co" type="number" value="0"></div>
+      <div class="full"><label for="cpic">Category picture</label><div class="img-row"><img id="pv-cat" alt="" hidden><input id="cpic" type="file" accept="image/*"></div></div>
+      <div class="full"><button type="submit">Save category</button> <button type="button" class="g" id="cx">Cancel</button></div>
+    </form>
+    <div id="cat-list"></div>
+  </section>
+</div>
+
+<!-- The product form lives here and is moved inside the category being edited. -->
+<div id="form-holder" hidden>
+  <form class="f" id="pf"><input type="hidden" id="pid"><input type="hidden" id="pcat">
+    <h3 class="full" id="pf-title">Add product</h3>
+    <div><label for="pn">Name (English) *</label><input id="pn" required></div>
+    <div><label for="pu">Name (Urdu)</label><input id="pu" dir="rtl"></div>
+    <div><label for="pp">Price *</label><input id="pp" type="number" min="1" step="1" required></div>
+    <div><label for="pd2">Discounted price (optional)</label><input id="pd2" type="number" min="1" step="1"></div>
+    <div><label for="ps2">Stock quantity * <span id="stock-note"></span></label><input id="ps2" type="number" min="0" step="1" value="0" required></div>
+    <div id="prs-wrap"><label for="prs">When stock is 0</label><select id="prs"><option value="1">Can arrange on request</option><option value="0">Currently unavailable</option></select></div>
+    <div class="full"><label for="pd">Description</label><textarea id="pd" rows="2"></textarea></div>
+    <div class="full"><label>Colors (optional) – each color has its own photos and its own stock</label>
+      <div class="crow-head"><span>Pick</span><span>Code</span><span>Name</span><span>Stock</span></div>
+      <div id="variant-rows"></div>
+      <button type="button" class="g" id="color-add">+ Add color</button></div>
+    <div class="full"><label for="pf2">Common photos – shown with every color (e.g. size chart). Required only when the product has no colors. ★ chooses the main photo, ‹ › reorders</label>
+      <div class="gallery" id="gallery"></div>
+      <input id="pf2" type="file" accept="image/*" multiple></div>
+    <div class="full"><button type="submit">Save product</button> <button type="button" class="g" id="px">Cancel</button></div>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="config.js?v=21"></script>
+<script src="js/admin.js?v=21"></script>
+</body>
+</html>

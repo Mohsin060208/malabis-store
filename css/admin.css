@@ -1,0 +1,45 @@
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#1a0509;color:#f7ebe4}
+.w{max-width:980px;margin:auto;padding:18px}h1{color:#d6b46a;font-weight:600;font-size:22px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #6a2c3a;background:#2a0a14;color:inherit;width:100%}
+button{width:auto;cursor:pointer;background:#d6b46a;color:#2a0710;border:0;font-weight:600}button.g{background:none;color:#d6b46a;border:1px solid #d6b46a}button.d{background:#b3382c;color:#fff}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{background:none;color:#d6b46a;border:1px solid #d6b46a}.tabs button.on{background:#d6b46a;color:#2a0710}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:#2a0a14;border:1px solid #6a2c3a;border-radius:10px;padding:14px;margin-bottom:18px}
+.f label{font-size:12px;color:#cdb0a4;display:block;margin-bottom:3px}.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #6a2c3a;text-align:left;vertical-align:middle}
+td img{width:44px;height:44px;object-fit:cover;border-radius:6px}td.a{white-space:nowrap;text-align:right}td.a button{margin-left:6px;padding:6px 10px}
+#login{max-width:340px;margin:12vh auto;display:grid;gap:10px}.msg{color:#ff9a8a;min-height:18px}.ok{color:#7fd18b}
+.bar{display:flex;gap:8px;align-items:center}.bar select{min-width:170px}
+[hidden]{display:none!important}
+.img-row{display:flex;align-items:center;gap:10px}.img-row img{width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #6a2c3a}
+
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.sec-head h2{margin:0;font-size:18px;color:#d6b46a}.f h3{margin:0;color:#d6b46a;font-size:16px}
+.cat{border:1px solid #6a2c3a;border-radius:10px;margin-bottom:12px;background:#2a0a14;overflow:hidden}
+.cat-head{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer}.cat-head>img,.cat-head .ph{width:48px;height:48px;object-fit:cover;border-radius:8px;flex:none}
+.grow{flex:1;min-width:0}.grow small,.muted{color:#cdb0a4}.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.acts button{padding:6px 10px}
+.chev{color:#d6b46a;width:18px;text-align:center}.cat-body{padding:0 12px 12px}.cat-body .f{margin:0 0 12px}
+@media(max-width:640px){.cat-head{flex-wrap:wrap}.acts{width:100%;justify-content:flex-start}}
+
+button{white-space:nowrap}.cat-head .ph{background:#46172a}
+
+.qty{width:84px;padding:6px}.tag-out{color:#ff9a8a;font-size:12px;margin-left:6px}
+
+.apager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px}.apager button[disabled]{opacity:.4;cursor:not-allowed}
+
+.crow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.crow input[type=color]{width:46px;height:40px;padding:2px;flex:none;cursor:pointer}
+.crow .c-hex{width:112px;flex:none;font-family:monospace}.crow .c-name{flex:1;min-width:0}.crow .c-del{padding:6px 12px}
+.c-hex[aria-invalid="true"]{border-color:#ff6b5e}
+.dot{display:inline-block;width:12px;height:12px;margin-right:4px;border-radius:50%;border:1px solid #6a2c3a;vertical-align:middle}
+
+.gallery{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.g-item{position:relative;width:120px}
+.g-item img{display:block;width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid #6a2c3a}
+.g-main{position:absolute;top:4px;left:4px;padding:1px 7px;border-radius:999px;background:#d6b46a;color:#2a0710;font-size:11px;font-weight:700}
+.g-acts{display:flex;gap:3px;margin-top:4px}.g-acts button{flex:1;padding:4px 0;min-width:0}.g-acts button[disabled]{opacity:.35;cursor:not-allowed}
+
+.vcard{border:1px solid #6a2c3a;border-radius:10px;padding:10px;margin-bottom:10px;background:#1f0710}
+.crow-head{display:flex;gap:8px;font-size:11px;color:#cdb0a4;margin-bottom:4px}
+.crow-head span:nth-child(1){width:46px}.crow-head span:nth-child(2){width:112px}.crow-head span:nth-child(3){flex:1}.crow-head span:nth-child(4){width:84px}
+.crow .c-stock{width:84px;flex:none}.vcard .gallery{margin:8px 0}
+
+.v-restock{display:block;margin-top:8px;font-size:12px;color:#cdb0a4}.v-restock select{margin-top:3px;max-width:260px}
