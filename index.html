@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&family=Poppins:wght@400;500;600&display=swap">
   <style>html{background:#26060e}html[data-theme="light"]{background:#fbf4ee}@media(prefers-color-scheme:light){html:not([data-theme="dark"]){background:#fbf4ee}}</style>
-  <link rel="stylesheet" href="css/store.css?v=21">
-  <script src="js/theme-init.js?v=21"></script>
+  <link rel="stylesheet" href="css/store.css?v=23">
+  <script src="js/theme-init.js?v=23"></script>
 </head>
 <body class="loading">
 <div class="loader" id="loader" role="status" aria-live="polite">
@@ -57,18 +57,42 @@
         <h2 class="t">Our Collection</h2>
         <p class="lead">Choose a category to see the designs.</p>
       </div>
-      <div class="toolbar" id="toolbar" hidden>
-        <div class="search"><input id="search" type="search" placeholder="Search in this category" aria-label="Search in this category" autocomplete="off" enterkeyhint="search"></div>
-        <div class="sort" id="sort-wrap">
-          <label for="sort">Sort by</label>
-          <select id="sort">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-          </select>
+      <div id="catview">
+        <div class="grid" id="cats"></div>
+      </div>
+      <div id="prodview" hidden>
+        <div class="pv-head">
+          <button class="btn ghost" id="back" type="button">← All categories</button>
+        <div class="toolbar" id="toolbar">
+          <div class="search"><input id="search" type="search" placeholder="Search in this category" aria-label="Search in this category" autocomplete="off" enterkeyhint="search"></div>
+          <div class="sort" id="sort-wrap">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+          <nav class="pager" id="pager" aria-label="Pagination" hidden></nav>
         </div>
-        <nav class="pager" id="pager" aria-label="Pagination" hidden></nav>
+        </div>
+        <div class="pv-scroll" id="pv-scroll" tabindex="-1">
+          <h2 class="t" id="cat-title"></h2>
+          <p class="lead" id="cat-sub"></p>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="perks-wrap" hidden><div class="perks" id="perks"></div></div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div id="shop-head">
+        <h2 class="t">Our Collection</h2>
+        <p class="lead">Choose a category to see the designs.</p>
       </div>
       <div id="catview">
         <div class="grid" id="cats"></div>
@@ -125,7 +149,7 @@
   </div>
 </aside>
 
-<script src="config.js?v=21"></script>
-<script src="js/store.js?v=21"></script>
+<script src="config.js?v=23"></script>
+<script src="js/store.js?v=23"></script>
 </body>
 </html>

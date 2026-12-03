@@ -144,3 +144,56 @@ img.zoomable{cursor:zoom-in}
 .toolbar .pager{margin:0;gap:6px}
 .toolbar .pager button{min-width:36px;height:38px;padding:0 10px}
 footer{white-space:pre-line}
+
+/* ---- Product view: fixed filter bar + products scrolling in their own container ---- */
+#prodview{scroll-margin-top:76px;display:flex;flex-direction:column;height:calc(100vh - 92px);height:calc(100dvh - 92px);min-height:420px}
+.pv-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.pv-head .toolbar{margin:0;justify-content:flex-end;flex:1 1 auto}
+.pv-head .btn,.pv-head .search input,.pv-head .sort select{height:42px;box-sizing:border-box}
+.pv-head .btn{padding:0 20px;display:inline-flex;align-items:center;margin:0}
+.pv-head .pager button{height:42px}
+.pv-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:22px 6px 34px 0;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;outline:none}
+.pv-scroll::-webkit-scrollbar{width:8px}
+.pv-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.pv-scroll::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.pv-scroll .t{margin-top:0}
+/* Phones: nested scrolling is awkward, so the filter bar sticks under the header while the page scrolls normally */
+@media(max-width:700px){
+  #prodview{display:block;height:auto;min-height:0}
+  .pv-head{position:sticky;top:64px;z-index:15;background:var(--bg);padding:10px 0}
+  .pv-head .toolbar{justify-content:flex-start}
+  .pv-head .search{flex:1 1 100%}.pv-head .search input{width:100%}
+  .pv-scroll{overflow:visible;padding:18px 0 30px}
+}
+/* Keep back button + search + sort + pagination on ONE aligned row on wide screens */
+@media(min-width:1001px){
+  .pv-head{flex-wrap:nowrap}
+  .pv-head .toolbar{flex-wrap:nowrap;gap:10px}
+  .pv-head .search{flex:1 1 180px;min-width:150px;max-width:320px}
+  .pv-head .search input{width:100%}
+  .pv-head .sort{white-space:nowrap}
+}
+@media(min-width:701px) and (max-width:1000px){
+  .pv-head .toolbar{flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;gap:10px}
+  .pv-head .search{flex:1 1 160px;min-width:130px}
+  .pv-head .search input{width:100%}
+  .pv-head .sort{white-space:nowrap}
+}
+/* Phone: compact two-row filter bar (back + search / sort + page buttons) so the sticky bar stays short */
+@media(max-width:700px){
+  .pv-head{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+  .pv-head .toolbar{display:contents}
+  .pv-head .btn{grid-column:1;padding:0 14px;font-size:13px}
+  .pv-head .search{grid-column:2;min-width:0}
+  .pv-head .sort{grid-column:1}
+  .pv-head .sort label{display:none}
+  .pv-head .sort select{width:100%}
+  .pv-head .pager{grid-column:2;justify-self:end}
+  .pager button:not([aria-label]):not([aria-current]),.pager .gap{display:none}
+}
+@media(max-width:700px){
+  .pv-head .pager{flex-wrap:nowrap;gap:4px}
+  .pv-head .pager button{min-width:34px;height:38px;padding:0 9px;font-size:13px;white-space:nowrap}
+  .pv-head .btn,.pv-head .search input,.pv-head .sort select{height:38px}
+}
+@media(max-width:700px){.pv-head .sort select,.pv-head .search input{padding-top:0;padding-bottom:0;line-height:normal}}

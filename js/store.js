@@ -378,7 +378,7 @@
   function renderShop(page = 1) {
     const browsing = Boolean(state.catId);          // search, sort and pagination exist only once a category is open
     $("#shop-head").hidden = browsing; $("#catview").hidden = browsing;
-    $("#prodview").hidden = !browsing; $("#toolbar").hidden = !browsing;
+    $("#prodview").hidden = !browsing;
     if (!browsing) return;
 
     const cat = state.cats.find((c) => c.id === state.catId);
@@ -388,6 +388,7 @@
     $("#cat-title").textContent = cat.name;
     $("#cat-sub").textContent = state.query ? `${all.length} result${all.length === 1 ? "" : "s"} for “${state.query}”` : text(cat.tagline);
     renderPager(current, pages);
+    $("#pv-scroll").scrollTop = 0;                  // a new page / filter always starts at the top of the product area
     $("#grid").innerHTML = all.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map((p) => (preselectSingleColor(p), `<div class="card"><div class="sw">${productMedia(p)}</div>
       <div class="b"><h3>${esc(p.name)}</h3>${p.name_ur ? `<div class="ur">${urdu(p.name_ur)}</div>` : ""}${p.description ? `<p>${esc(p.description)}</p>` : ""}
       <div class="price">${priceHtml(p)}</div>${colorPicker(p)}<div class="extra">${extraHtml(p)}</div></div></div>`)).join("")
@@ -399,7 +400,7 @@
     if (!state.cats.some((c) => c.id === id)) return;
     state.catId = id; setQuery("");
     renderShop(1);
-    $("#shop").scrollIntoView();
+    $("#prodview").scrollIntoView();
   }
   function backToCategories() {
     state.catId = null; setQuery("");
@@ -539,7 +540,7 @@
       if (!t) return;
       const carBtn = t.closest("button[data-car]"); if (carBtn) return moveCarousel(carBtn);
       const swatchBtn = t.closest("button[data-color]"); if (swatchBtn) return pickColor(swatchBtn);
-      const pageBtn = t.closest("[data-page]"); if (pageBtn) { if (!pageBtn.disabled) { renderShop(Number(pageBtn.dataset.page)); $("#shop").scrollIntoView(); } return; }
+      const pageBtn = t.closest("[data-page]"); if (pageBtn) { if (!pageBtn.disabled) { renderShop(Number(pageBtn.dataset.page)); $("#prodview").scrollIntoView(); } return; }
       const thumb = t.closest("button[data-lb]"); if (thumb) { viewer.i = Number(thumb.dataset.lb); return renderViewer(); }
       const zoom = t.closest("img[data-zoom]"); if (zoom) return openLightbox(zoom.dataset.pid, Number(zoom.dataset.i) || 0);
       const cat = t.closest("[data-cat]"); if (cat) return openCategory(cat.dataset.cat);
